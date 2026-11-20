@@ -64,8 +64,8 @@ Requiere Python 3.11 o superior y una API key gratuita de OpenWeather
 ([crear cuenta](https://home.openweathermap.org/users/sign_up); la key puede tardar unas horas en activarse).
 
 ```bash
-git clone <url-de-este-repo>
-cd ingesta-automatizada
+git clone https://github.com/DibeMateo/Proyectos-Coderhouse.git
+cd "Proyectos-Coderhouse/IA/IA Automation/ingesta-automatizada"
 python3 -m venv .venv
 source .venv/bin/activate          # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
