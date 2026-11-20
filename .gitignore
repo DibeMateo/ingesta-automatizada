@@ -1,0 +1,18 @@
+# Secretos: nunca se suben
+.env
+
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Datos descargados (se generan al ejecutar)
+data/raw/*
+!data/raw/.gitkeep
+logs/
+
+# Sistema operativo / editor
+.DS_Store
+.vscode/
