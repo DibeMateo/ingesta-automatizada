@@ -94,6 +94,28 @@ python src/main.py --comparar   # mide secuencial vs concurrente y muestra la me
 `--comparar` descarga las mismas ciudades primero una por una y después todas a la vez con `asyncio.gather`,
 e informa ambos tiempos y cuántas veces más rápido fue el modo concurrente.
 
+### Resultado real (5 ciudades, 20/11/2026)
+
+```
+INFO | main | Iniciando ingesta de 5 ciudades
+INFO | main | Secuencial: 1.26 s
+INFO | main | Concurrente: 0.55 s
+INFO | main | Mejora: 2.3x más rápido con asyncio.gather
+INFO | ingestion.storage | 5 registros guardados en data/raw/weather_20261120_184252.jsonl
+INFO | main | Resumen: 5 OK, 0 con error
+```
+
+Con más ciudades la mejora crece: el tiempo secuencial suma la latencia de cada petición, mientras que el
+concurrente se acerca al de la petición más lenta.
+
+Ejemplo de registro guardado (una línea del `.jsonl`):
+
+```json
+{"city": "Buenos Aires", "country": "AR", "temperature_c": 27.06, "feels_like_c": 27.6, "humidity_pct": 52,
+ "pressure_hpa": 1008, "wind_speed_ms": 4.37, "description": "lluvia ligera",
+ "observed_at": "2026-11-20T18:39:13Z", "ingested_at": "2026-11-20T18:42:52.884901Z"}
+```
+
 ## Tests
 
 ```bash
