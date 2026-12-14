@@ -16,3 +16,13 @@ logs/
 # Sistema operativo / editor
 .DS_Store
 .vscode/
+ 
+
+ # MLflow: base de datos y artefactos locales (se generan al ejecutar)
+mlflow.db
+mlartifacts/
+mlruns/
+
+# Datos generados por el pipeline
+data/processed/
+data/reports/
